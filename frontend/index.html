@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7fb"><meta name="description" content="Бесплатный конвертер единиц, математический и физический помощник без рекламы.">
+  <title>Конвертер единиц — всё для расчётов</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">↗</span><span>unit<span class="brand-light">space</span><small>УМНЫЕ РАСЧЁТЫ</small></span></a>
+    <div class="nav-label">ИНСТРУМЕНТЫ</div>
+    <button class="nav-item active" data-tab="convert"><span>⇄</span> Конвертер</button>
+    <button class="nav-item" data-tab="nutrition"><span>◉</span> БЖУК</button>
+    <button class="nav-item" data-tab="math"><span>ƒx</span> Математика</button>
+    <button class="nav-item" data-tab="physics"><span>⚛</span> Физика</button>
+    <div class="sidebar-bottom"><div class="privacy-dot"></div><div><b>Без рекламы</b><small>Расчёты без лишнего</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="mobile-brand">↗ unitspace</div><span class="top-note">Ваш помощник для точных расчётов</span><span class="top-pill">✦ Бесплатно</span></header>
+    <section class="welcome"><div><div class="eyebrow">ПРОСТО. БЫСТРО. ТОЧНО.</div><h1>Всё для расчётов<br><span>в одном месте.</span></h1><p>Конвертируйте единицы, решайте задачи и находите ответы без поиска формул.</p></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-symbol">∑</div><span class="float-chip chip-a">π ≈ 3.14</span><span class="float-chip chip-b">E = mc²</span></div></section>
+    <section class="workspace">
+      <div class="section-head"><div><div class="eyebrow">РАБОЧЕЕ ПРОСТРАНСТВО</div><h2 id="section-title">Конвертер единиц</h2></div><span class="live-status"><i></i> Готов к расчёту</span></div>
+      <div class="tabs">
+        <button class="tab active" data-tab="convert">⇄ <span>Конвертер</span></button><button class="tab" data-tab="nutrition">◉ <span>БЖУК</span></button><button class="tab" data-tab="math">ƒx <span>Математика</span></button><button class="tab" data-tab="physics">⚛ <span>Физика</span></button>
+      </div>
+      <div class="panel active" id="panel-convert">
+        <div class="category-row" id="categories">
+          <button class="category active" data-category="length">↔ <span>Длина</span></button><button class="category" data-category="weight">◉ <span>Вес</span></button><button class="category" data-category="temperature">♨ <span>Температура</span></button><button class="category" data-category="area">▧ <span>Площадь</span></button><button class="category" data-category="volume">◫ <span>Объём</span></button><button class="category" data-category="time">◷ <span>Время</span></button>
+        </div>
+        <div class="convert-grid">
+          <label class="field-card"><span class="field-label">ИЗ ЧЕГО КОНВЕРТИРУЕМ</span><input id="convert-value" type="number" inputmode="decimal" value="1"><select id="from-unit"></select></label>
+          <button class="swap" id="swap" aria-label="Поменять единицы">⇄</button>
+          <label class="field-card"><span class="field-label">ВО ЧТО КОНВЕРТИРУЕМ</span><div class="result-number" id="convert-result">1 000</div><select id="to-unit"></select></label>
+        </div>
+        <div class="result-strip"><div><span class="field-label">РЕЗУЛЬТАТ</span><strong id="result-line">1 м = 1 000 км</strong></div><span class="success-mark">✓</span></div>
+      </div>
+      <div class="panel" id="panel-nutrition">
+        <p class="panel-intro">Укажи количество макронутриентов в граммах — рассчитаем энергетическую ценность.</p>
+        <div class="input-grid three"><label class="input-wrap">Белки, г<input id="protein" type="number" inputmode="decimal" value="20" min="0"></label><label class="input-wrap">Жиры, г<input id="fat" type="number" inputmode="decimal" value="10" min="0"></label><label class="input-wrap">Углеводы, г<input id="carbs" type="number" inputmode="decimal" value="30" min="0"></label></div>
+        <button class="primary-btn" id="nutrition-calc">Рассчитать калории <span>→</span></button><div class="answer-card" id="nutrition-answer"><span class="answer-label">ЭНЕРГЕТИЧЕСКАЯ ЦЕННОСТЬ</span><strong>270 <small>ккал</small></strong><p>Белки: 80 · Жиры: 90 · Углеводы: 120 ккал</p></div>
+        <p class="fine-print">Расчёт по стандартным коэффициентам: белки — 4 ккал/г, жиры — 9 ккал/г, углеводы — 4 ккал/г. Это ориентировочная оценка.</p>
+      </div>
+      <div class="panel" id="panel-math">
+        <p class="panel-intro">Выбери тип задачи и введи известные значения.</p>
+        <label class="input-wrap">Тип задачи<select id="math-type"><option value="expression">Вычислить выражение</option><option value="linear">Линейное уравнение ax + b = 0</option><option value="quadratic">Квадратное уравнение ax² + bx + c = 0</option><option value="percent">Процент от числа</option><option value="sqrt">Квадратный корень</option></select></label>
+        <div id="math-fields" class="input-grid"><label class="input-wrap">Выражение<input id="math-expression" value="(12 + 8) / 4" placeholder="Например: (12 + 8) / 4"></label></div>
+        <button class="primary-btn" id="math-calc">Решить задачу <span>→</span></button><div class="answer-card hidden" id="math-answer"></div>
+      </div>
+      <div class="panel" id="panel-physics">
+        <p class="panel-intro">Физические формулы с кратким объяснением расчёта.</p>
+        <label class="input-wrap">Формула<select id="physics-type"><option value="speed">Скорость: v = s / t</option><option value="distance">Путь: s = v × t</option><option value="force">Сила: F = m × a</option><option value="density">Плотность: ρ = m / V</option><option value="work">Работа: A = F × s</option><option value="power">Мощность: P = A / t</option><option value="pressure">Давление: p = F / S</option><option value="kinetic">Кинетическая энергия: E = mv² / 2</option></select></label>
+        <div class="input-grid three" id="physics-fields"><label class="input-wrap" id="physics-label-a">Путь, м<input id="physics-a" type="number" inputmode="decimal" value="100"></label><label class="input-wrap" id="physics-label-b">Время, с<input id="physics-b" type="number" inputmode="decimal" value="20"></label><label class="input-wrap" id="physics-label-c">Доп. значение<input id="physics-c" type="number" inputmode="decimal" value="0"></label></div>
+        <button class="primary-btn" id="physics-calc">Рассчитать <span>→</span></button><div class="answer-card hidden" id="physics-answer"></div>
+      </div>
+      <div class="error-message hidden" id="error-message" role="alert"></div>
+    </section>
+    <footer><span>© 2026 unitspace</span><span>Сделано для простых и точных расчётов.</span></footer>
+  </main>
+</div><script src="/script.js"></script>
+</body></html>
