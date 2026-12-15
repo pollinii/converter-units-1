@@ -16,7 +16,7 @@
 go run .
 ```
 
-Откройте http://localhost:8080
+Откройте https://converter-units-1.onrender.com/
 
 ## Публикация
 Проект можно загрузить в GitHub и развернуть на Render как Go Web Service.
