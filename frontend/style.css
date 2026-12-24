@@ -1,76 +1,79 @@
 /* ============================================================
-   Конвертер единиц — стили
+   Конвертер единиц — новый дизайн
+   Концепция: минимализм + изумрудный акцент + мягкие карточки
    ============================================================ */
 
-/* ---------- Переменные темы ---------- */
+/* ---------- Токены темы ---------- */
 :root {
-  --bg-1: #eef2ff;
-  --bg-2: #faf5ff;
-  --card: #ffffff;
-  --card-2: #f8fafc;
-  --text: #1e293b;
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #0f172a;
   --text-2: #64748b;
   --border: #e2e8f0;
-  --accent: #6366f1;
-  --accent-2: #8b5cf6;
-  --accent-soft: #eef2ff;
-  --shadow: 0 20px 60px rgba(99, 102, 241, .18);
-  --err: #ef4444;
-  --ok: #10b981;
+  --accent: #10b981;
+  --accent-2: #06b6d4;
+  --accent-soft: #ecfdf5;
+  --accent-ink: #047857;
+  --danger: #ef4444;
+  --shadow-lg: 0 24px 60px -20px rgba(15, 23, 42, .25);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, .06);
+  --radius-lg: 24px;
+  --radius: 14px;
+  --radius-sm: 10px;
 }
 
 [data-theme="dark"] {
-  --bg-1: #0f172a;
-  --bg-2: #1e1b4b;
-  --card: #1e293b;
-  --card-2: #0f172a;
-  --text: #f1f5f9;
+  --bg: #0b1220;
+  --surface: #111a2e;
+  --surface-2: #0b1220;
+  --text: #e2e8f0;
   --text-2: #94a3b8;
-  --border: #334155;
-  --accent: #818cf8;
-  --accent-2: #a78bfa;
-  --accent-soft: #312e81;
-  --shadow: 0 20px 60px rgba(0, 0, 0, .5);
+  --border: #1e2a44;
+  --accent: #34d399;
+  --accent-2: #22d3ee;
+  --accent-soft: #0f2a22;
+  --accent-ink: #6ee7b7;
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, .7);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, .4);
 }
 
 /* ---------- Сброс ---------- */
-* {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* ---------- Страница ---------- */
+html, body { height: 100%; }
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg-1);
-  background-image:
-    radial-gradient(circle at 15% 20%, var(--bg-2) 0%, transparent 50%),
-    radial-gradient(circle at 85% 80%, var(--accent-soft) 0%, transparent 50%);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
   min-height: 100vh;
   display: flex;
-  align-items: flex-start;
   justify-content: center;
-  padding: 32px 16px;
-  color: var(--text);
-  transition: background .4s ease, color .3s ease;
+  padding: 28px 16px;
+  -webkit-font-smoothing: antialiased;
+  transition: background .3s ease, color .3s ease;
 }
 
-/* ---------- Карточка ---------- */
+/* ---------- Карточка приложения ---------- */
 .app {
   width: 100%;
-  max-width: 540px;
-  background: var(--card);
-  border-radius: 28px;
-  padding: 28px;
-  box-shadow: var(--shadow);
+  max-width: 560px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  transition: background .3s ease, border-color .3s ease;
-  animation: rise .5s cubic-bezier(.2, .9, .3, 1.2);
+  box-shadow: var(--shadow-lg);
+  padding: 28px;
+  height: fit-content;
+  animation: appear .45s cubic-bezier(.2, .9, .3, 1.1);
 }
 
-@keyframes rise {
-  from { opacity: 0; transform: translateY(20px); }
+@keyframes appear {
+  from { opacity: 0; transform: translateY(16px) scale(.98); }
   to   { opacity: 1; transform: none; }
 }
 
@@ -79,252 +82,281 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  color: #fff;
+  box-shadow: 0 8px 20px -8px var(--accent);
 }
 
 .title {
-  font-size: 24px;
-  font-weight: 800;
+  font-size: 20px;
+  font-weight: 700;
   letter-spacing: -.02em;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  line-height: 1.2;
 }
 
-.theme-btn {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
+.title small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
+  margin-top: 2px;
+  letter-spacing: 0;
+}
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   border: 1px solid var(--border);
-  background: var(--card-2);
+  background: var(--surface-2);
   color: var(--text);
-  font-size: 18px;
+  font-size: 16px;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   transition: .2s;
-  flex-shrink: 0;
 }
 
-.theme-btn:hover {
+.theme-toggle:hover {
   background: var(--accent);
   color: #fff;
-  transform: rotate(-15deg);
+  border-color: transparent;
+  transform: rotate(20deg);
 }
 
-/* ---------- Вкладки ---------- */
+/* ---------- Вкладки (пилюли, скролл) ---------- */
 .tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
   gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
   margin-bottom: 22px;
+  scrollbar-width: none;
 }
+.tabs::-webkit-scrollbar { display: none; }
 
 .tab {
-  padding: 12px 8px;
-  border-radius: 14px;
+  flex-shrink: 0;
+  padding: 9px 16px;
+  border-radius: 999px;
   border: 1px solid var(--border);
-  background: var(--card-2);
+  background: var(--surface-2);
   color: var(--text-2);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   transition: .2s;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+  white-space: nowrap;
   user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.tab .ico { font-size: 18px; }
-
 .tab:hover {
+  color: var(--text);
   border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-1px);
 }
 
 .tab.active {
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   color: #fff;
   border-color: transparent;
-  box-shadow: 0 8px 20px -8px var(--accent);
+  box-shadow: 0 6px 16px -6px var(--accent);
 }
 
-/* ---------- Поля ---------- */
-.label {
-  font-size: 12px;
-  color: var(--text-2);
-  margin-bottom: 6px;
-  display: block;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .04em;
+/* ---------- Поля с плавающей подписью ---------- */
+.field {
+  position: relative;
+  margin-bottom: 14px;
 }
 
-input,
-select {
+.field input,
+.field select {
   width: 100%;
-  padding: 14px;
-  border-radius: 12px;
+  padding: 20px 14px 8px;
+  border-radius: var(--radius);
   border: 1px solid var(--border);
-  font-size: 15px;
-  outline: none;
-  background: var(--card-2);
+  background: var(--surface-2);
   color: var(--text);
-  transition: .2s;
+  font-size: 15px;
   font-family: inherit;
+  outline: none;
+  transition: .2s;
+  appearance: none;
 }
 
-input:focus,
-select:focus {
+.field select {
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+.field input:focus,
+.field select:focus {
   border-color: var(--accent);
-  background: var(--card);
+  background: var(--surface);
   box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
-input[type="number"]::-webkit-outer-spin-button,
-input[type="number"]::-webkit-inner-spin-button {
-  opacity: .5;
-}
-
-.hint {
-  font-size: 12px;
+.field label {
+  position: absolute;
+  top: 7px;
+  left: 14px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
   color: var(--text-2);
-  margin-top: 6px;
-  line-height: 1.5;
+  pointer-events: none;
+  transition: .2s;
 }
 
-.mb { margin-bottom: 12px; }
-
-/* ---------- Блок выбора единиц (в столбик) ---------- */
-.units-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.unit-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.unit-row .label {
-  width: 34px;
+/* Убираем стрелки у number */
+.field input[type="number"]::-webkit-outer-spin-button,
+.field input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
   margin: 0;
-  flex-shrink: 0;
-  text-align: left;
 }
+.field input[type="number"] { -moz-appearance: textfield; }
 
-.unit-row select { flex: 1; }
+/* ---------- Сетка «Из / В» ---------- */
+.units-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 14px;
+}
 
 .swap-btn {
-  align-self: flex-start;
-  margin-left: 42px;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
   border: 1px solid var(--border);
-  background: var(--card-2);
+  background: var(--surface-2);
   color: var(--text-2);
-  font-size: 15px;
+  font-size: 16px;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: .2s;
+  transition: .25s;
+  display: grid;
+  place-items: center;
+  margin-bottom: 2px;
 }
 
 .swap-btn:hover {
   background: var(--accent);
   color: #fff;
-  border-color: var(--accent);
+  border-color: transparent;
   transform: rotate(180deg);
 }
 
-/* ---------- БЖУ в ряд ---------- */
-.bju-row {
-  display: flex;
+/* ---------- БЖУ ---------- */
+.bju-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
+  margin-bottom: 14px;
 }
 
-.bju-row > div { flex: 1; }
-
 /* ---------- Кнопка ---------- */
-button.primary {
+.btn-primary {
   width: 100%;
   padding: 15px;
   border: none;
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   color: #fff;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  margin-top: 8px;
   transition: .2s;
   box-shadow: 0 10px 24px -10px var(--accent);
+  letter-spacing: .01em;
 }
 
-button.primary:hover {
+.btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 14px 28px -10px var(--accent);
 }
 
-button.primary:active {
-  transform: translateY(0);
-}
+.btn-primary:active { transform: translateY(0); }
 
 /* ---------- Результат ---------- */
 .result {
   margin-top: 20px;
-  padding: 18px;
-  border-radius: 16px;
+  padding: 20px;
+  border-radius: var(--radius);
   background: var(--accent-soft);
   border: 1px solid transparent;
   display: none;
   position: relative;
-  overflow: hidden;
-}
-
-.result.show {
-  display: block;
   animation: pop .3s cubic-bezier(.2, .9, .3, 1.4);
 }
 
+.result.show { display: block; }
+
 @keyframes pop {
-  from { opacity: 0; transform: scale(.95); }
+  from { opacity: 0; transform: scale(.96); }
   to   { opacity: 1; transform: scale(1); }
 }
 
-.result .big {
-  font-size: 30px;
-  font-weight: 800;
-  color: var(--accent);
-  word-break: break-all;
-  letter-spacing: -.02em;
+.result .value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-.result .err {
-  color: var(--err);
+.result .num {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--accent-ink);
+  letter-spacing: -.02em;
+  word-break: break-all;
+}
+
+.result .unit {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  opacity: .8;
+}
+
+.result .error {
+  color: var(--danger);
   font-size: 14px;
   font-weight: 600;
 }
 
 .copy-btn {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 6px 10px;
+  top: 12px;
+  right: 12px;
+  padding: 5px 10px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: var(--card);
+  background: var(--surface);
   color: var(--text-2);
   font-size: 11px;
+  font-weight: 600;
   cursor: pointer;
   opacity: 0;
   transition: .2s;
@@ -333,12 +365,19 @@ button.primary:active {
 .result:hover .copy-btn { opacity: 1; }
 
 .copy-btn:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
   border-color: var(--accent);
 }
 
 /* ---------- Служебное ---------- */
 .hidden { display: none; }
+
+.hint {
+  font-size: 12px;
+  color: var(--text-2);
+  margin: -4px 0 12px;
+  line-height: 1.5;
+}
 
 .status {
   font-size: 11px;
@@ -349,17 +388,12 @@ button.primary:active {
 }
 
 /* ---------- Адаптив ---------- */
-@media (max-width: 420px) {
-  .app {
-    padding: 20px;
-    border-radius: 22px;
-  }
-  .title { font-size: 20px; }
-  .result .big { font-size: 24px; }
-  .tabs { gap: 6px; }
-  .tab {
-    padding: 10px 4px;
-    font-size: 11px;
-  }
-  .bju-row { flex-direction: column; }
+@media (max-width: 480px) {
+  .app { padding: 20px; border-radius: 20px; }
+  .title { font-size: 18px; }
+  .result .num { font-size: 26px; }
+  .bju-grid { grid-template-columns: 1fr; }
+  .units-grid { grid-template-columns: 1fr; }
+  .swap-btn { justify-self: start; transform: rotate(90deg); }
+  .swap-btn:hover { transform: rotate(270deg); }
 }
